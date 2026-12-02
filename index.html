@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ferrari F40 | 1987 Maranello Icon — 3D Tribute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Jost:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Preloader matching reference dotted ring + giant geometric display title -->
+    <div id="f40-loading-wrap" aria-label="Loading 3D Experience">
+      <div class="preloader-inner">
+        <div class="preloader-title">F40</div>
+        <div class="loader-ring">
+          <div class="loader-dots"></div>
+          <div class="loader-emblem">
+            <svg viewBox="0 0 64 80" width="34" height="42" fill="none" aria-hidden="true">
+              <path
+                d="M6 6H58V44C58 60 32 74 32 74C32 74 6 60 6 44V6Z"
+                stroke="#ffffff"
+                stroke-width="3"
+                fill="rgba(255,255,255,0.06)"
+              />
+              <rect x="6" y="6" width="17.3" height="6" fill="#009246" />
+              <rect x="23.3" y="6" width="17.4" height="6" fill="#ffffff" />
+              <rect x="40.7" y="6" width="17.3" height="6" fill="#ce2b37" />
+              <text
+                x="32"
+                y="46"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-family="Jost, Futura, sans-serif"
+                font-weight="900"
+                font-size="20"
+                letter-spacing="-0.03em"
+              >
+                F40
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="preloader-sub">
+          <span id="preloader-status">INITIALIZING MARANELLO STUDIO</span>
+          <span id="preloader-progress">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed WebGL 3D Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Hidden YouTube IFrame container for user's soundtrack (IlWlQ-NxNK0) -->
+    <div id="yt-audio-player" aria-hidden="true"></div>
+
+    <!-- Persistent Top-Right Header (Audio Toggle + Ferrari F40 Badge) -->
+    <header class="top-hud" id="top-hud">
+      <div class="hud-track-pill" id="hud-track-pill" aria-hidden="true">
+        <span class="eq-bars"><i></i><i></i><i></i></span>
+        <span id="hud-track-title">Le Mans '66 Theme</span>
+      </div>
+      <button
+        type="button"
+        class="hud-audio-btn"
+        id="audio-toggle"
+        aria-label="Toggle Le Mans '66 soundtrack"
+        title="Play / Mute Le Mans '66 Theme"
+      >
+        <svg id="audio-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+          <path d="M22 9L16 15M16 9L22 15" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg
+          id="audio-icon-on"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          style="display: none"
+        >
+          <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+          <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+          <path d="M18.8 5.8C21.5 8.8 21.5 15.2 18.8 18.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button type="button" class="hud-brand-badge" id="brand-badge" aria-label="Scroll to top">
+        <span class="shield-mini" aria-hidden="true">
+          <svg viewBox="0 0 32 38" width="20" height="24" fill="none">
+            <path d="M2 2H30V20C30 29 16 36 16 36C16 36 2 29 2 20V2Z" fill="#FFDD00" stroke="#111" stroke-width="1.5" />
+            <rect x="2" y="2" width="9.3" height="3.5" fill="#009246" />
+            <rect x="11.3" y="2" width="9.4" height="3.5" fill="#ffffff" />
+            <rect x="20.7" y="2" width="9.3" height="3.5" fill="#ce2b37" />
+            <path
+              d="M17.5 11C15 11.8 13.8 14.2 14.6 16.4L12.5 19.5L14.2 20.8L16.3 18.7L16.1 24.5H18.4L18.7 19.2L20.6 22.8L22.2 21.8L19.8 16.8C20.5 14.7 19.8 12.1 17.5 11Z"
+              fill="#111111"
+            />
+          </svg>
+        </span>
+        <span class="tricolore-slash" aria-hidden="true">
+          <i class="tc-g"></i><i class="tc-w"></i><i class="tc-r"></i>
+        </span>
+        <span class="hud-f40-word">F40</span>
+      </button>
+    </header>
+
+    <!-- Fixed 3D Studio Interactive Toolbar (Subtle, only visible during 3D Showcase) -->
+    <div class="studio-controls" id="studio-controls" aria-hidden="true">
+      <button type="button" class="studio-pill" id="btn-orbit-toggle">
+        <span class="dot"></span>
+        <span id="orbit-label">360° Inspect</span>
+      </button>
+      <button type="button" class="studio-pill" id="btn-garage-toggle">Midnight Garage</button>
+      <button type="button" class="studio-pill" id="btn-hotspots-toggle">3D Hotspots</button>
+      <button type="button" class="studio-pill" id="btn-lights-toggle">Headlights</button>
+      <button type="button" class="studio-pill" id="btn-engine-toggle">Open Louver</button>
+      <button type="button" class="studio-pill rev-pill" id="btn-rev-engine" title="Hold or press R to rev">
+        <span class="rev-fill" id="rev-fill"></span>
+        <span class="rev-text" id="rev-label">Hold to Rev</span>
+      </button>
+      <div class="paint-swatches" role="group" aria-label="Body finish">
+        <button type="button" class="swatch active" data-paint="rosso" title="Rosso Corsa" style="background:#b80c14"></button>
+        <button type="button" class="swatch" data-paint="bianco" title="Bianco Fuji" style="background:#eceae4"></button>
+        <button type="button" class="swatch" data-paint="grigio" title="Grigio Titanio" style="background:#7a7f86"></button>
+        <button type="button" class="swatch" data-paint="nero" title="Nero Daytona" style="background:#16181c"></button>
+      </div>
+    </div>
+
+    <!-- Projected 3D Hotspots Overlay & Detail Card -->
+    <div id="hotspots-layer" class="hotspots-layer" aria-hidden="true"></div>
+    <aside id="hotspot-card" class="hotspot-card" aria-hidden="true">
+      <div class="hotspot-card-head">
+        <span class="hotspot-tag" id="hotspot-tag">01 · POWERTRAIN</span>
+        <button type="button" class="hotspot-close" id="hotspot-close" aria-label="Close detail">✕</button>
+      </div>
+      <h3 class="hotspot-title" id="hotspot-title">2.9L Twin-Turbo V8</h3>
+      <div class="hotspot-metric" id="hotspot-metric">478 hp · 577 Nm · 1.1 bar boost</div>
+      <p class="hotspot-desc" id="hotspot-desc"></p>
+    </aside>
+
+    <!-- Bottom-Right Watermark Pill matching reference -->
+    <div class="bottom-watermark">
+      <span class="wm-orb"></span>
+      <span>Ferrari F40 · 1987 Studio</span>
+    </div>
+
+    <!-- Fixed Dynamic 3D Overlay HUDs (Hero, Spec Bar, Power-to-Weight, Finale) -->
+    <div class="hud-layer" id="hud-hero">
+      <div class="hero-content">
+        <h1 class="display-headline">
+          MARANELLO BELIEVES<br />
+          LIFE BEGINS AT<br />
+          8000 RPM.
+        </h1>
+        <button type="button" class="cta-pill cta-dark" id="hero-learn-more">
+          <span>Learn More</span>
+          <span class="cta-circle cta-circle-light">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="hero-submark">
+        <div class="ferrari-roundel">
+          <svg viewBox="0 0 44 52" width="44" height="52" fill="none" aria-hidden="true">
+            <path d="M3 3H41V28C41 40 22 49 22 49C22 49 3 40 3 28V3Z" fill="#FFDD00" stroke="#000" stroke-width="2" />
+            <rect x="3" y="3" width="12.6" height="5" fill="#009246" />
+            <rect x="15.6" y="3" width="12.8" height="5" fill="#ffffff" />
+            <rect x="28.4" y="3" width="12.6" height="5" fill="#ce2b37" />
+            <path
+              d="M24 14C20.5 15 19 18.4 20 21.5L17 25.5L19.5 27.3L22.2 24.6L22 33H25.2L25.7 25.5L28.5 30.8L30.8 29.2L27.4 22.3C28.4 19.3 27.3 15.5 24 14Z"
+              fill="#000000"
+            />
+          </svg>
+        </div>
+        <div class="hero-caption">
+          THE FERRARI F40.<br />
+          SUPERCAR ICON OF 1987.
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase A Bottom 3-Column Spec Bar -->
+    <div class="hud-layer hud-specs" id="hud-specs">
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-value">478<span class="spec-unit">hp</span></div>
+          <div class="spec-label">Power</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">324<span class="spec-unit">km/h</span></div>
+          <div class="spec-label">Top Speed</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">3.8<span class="spec-unit">s</span></div>
+          <div class="spec-label">Zero to 100 km/h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase C Left Power-to-Weight Callout -->
+    <div class="hud-layer hud-ratio" id="hud-ratio">
+      <div class="ratio-block">
+        <div class="ratio-value">2.3<span class="ratio-unit">kg/hp</span></div>
+        <p class="ratio-copy">
+          The power-to-weight ratio of the 1,100 kg Ferrari F40, ferocious in 1987, still untamed today.
+        </p>
+      </div>
+    </div>
+
+    <!-- Finale Overlay -->
+    <div class="hud-layer" id="hud-finale">
+      <div class="hero-content">
+        <h2 class="display-headline">
+          ETERNAL<br />
+          LEGEND.
+        </h2>
+        <button type="button" class="cta-pill cta-dark" id="finale-top-btn">
+          <span>Back to Garage</span>
+          <span class="cta-circle cta-circle-light">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none">
+              <path d="M10 16V4M10 4L5 9M10 4L15 9" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="hero-submark">
+        <div class="ferrari-roundel">
+          <svg viewBox="0 0 44 52" width="44" height="52" fill="none" aria-hidden="true">
+            <path d="M3 3H41V28C41 40 22 49 22 49C22 49 3 40 3 28V3Z" fill="#FFDD00" stroke="#000" stroke-width="2" />
+            <rect x="3" y="3" width="12.6" height="5" fill="#009246" />
+            <rect x="15.6" y="3" width="12.8" height="5" fill="#ffffff" />
+            <rect x="28.4" y="3" width="12.6" height="5" fill="#ce2b37" />
+            <path
+              d="M24 14C20.5 15 19 18.4 20 21.5L17 25.5L19.5 27.3L22.2 24.6L22 33H25.2L25.7 25.5L28.5 30.8L30.8 29.2L27.4 22.3C28.4 19.3 27.3 15.5 24 14Z"
+              fill="#000000"
+            />
+          </svg>
+        </div>
+        <div class="hero-caption">
+          THE FERRARI F40.<br />
+          SUPERCAR ICON OF 1987.
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Flow Container (alternating 3D Spacers & Solid Editorial Sections) -->
+    <main id="scroll-container">
+      <!-- 1. Hero + Initial 3D Camera Sweep Spacer -->
+      <section class="spacer-section" id="sec-hero-sweep" style="height: 290vh"></section>
+
+      <!-- 2. Introduction + Editorial Photo Gallery + Production Models (White) -->
+      <section class="editorial-section editorial-light" id="sec-intro">
+        <!-- Top-Left Tricolore Seam Tab -->
+        <div class="seam-tab seam-top-left" aria-hidden="true">
+          <span class="tab-g"></span><span class="tab-w"></span><span class="tab-r"></span>
+        </div>
+
+        <div class="editorial-wrap">
+          <div class="section-rule"></div>
+          <div class="section-kicker">Introduction</div>
+
+          <p class="intro-statement">
+            Born to celebrate forty years of Ferrari, the F40 of 1987 was the last car commissioned by Enzo Ferrari
+            himself. Engineered from carbon-kevlar and powered by a twin-turbo V8, the F40 became the purest analog
+            supercar ever conceived in Maranello.
+          </p>
+
+          <!-- 2-Column Editorial Photo Gallery -->
+          <div class="gallery-grid" id="sec-gallery">
+            <figure class="gallery-card">
+              <img
+                src="/assets/f40-editorial-exterior.jpg"
+                alt="1987 Ferrari F40 Rosso Corsa front nose and Lexan headlights"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="gallery-card">
+              <img
+                src="/assets/f40-editorial-cockpit.jpg"
+                alt="1987 Ferrari F40 gated 5-speed shifter and carbon-kevlar cockpit"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <!-- Production Models (Asymmetric 2-column) -->
+          <div class="models-grid" id="sec-models">
+            <div class="models-left">
+              <div class="section-kicker muted">Production Models</div>
+            </div>
+            <div class="models-right">
+              <h2 class="models-lead">
+                Pininfarina and Nicola Materazzi stripped away every ounce of excess, equipping the F40 with pure
+                competition hardware.
+              </h2>
+              <div class="thin-divider"></div>
+
+              <div class="model-list">
+                <div class="model-item">
+                  <div class="model-year">1987</div>
+                  <div class="model-name">Ferrari F40</div>
+                  <div class="model-spec">(352 kW / 478 hp · 2.9L Twin-Turbo V8)</div>
+                </div>
+                <div class="model-item">
+                  <div class="model-year">1989</div>
+                  <div class="model-name">Ferrari F40 US Specification</div>
+                  <div class="model-spec">(352 kW / 478 hp · Reinforced Chassis)</div>
+                </div>
+                <div class="model-item">
+                  <div class="model-year">1989</div>
+                  <div class="model-name">Ferrari F40 LM (Michelotto)</div>
+                  <div class="model-spec">(530 kW / 720 hp · IMSA GTO Spec)</div>
+                </div>
+                <div class="model-item">
+                  <div class="model-year">1992</div>
+                  <div class="model-name">Ferrari F40 Competizione</div>
+                  <div class="model-spec">(515 kW / 700 hp · Carbon Aero Package)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Tricolore Seam Tab -->
+        <div class="seam-tab seam-bottom-right" aria-hidden="true">
+          <span class="tab-g"></span><span class="tab-w"></span><span class="tab-r"></span>
+        </div>
+      </section>
+
+      <!-- 3. Extended 3D Studio Showcase Spacer (4 Phases) -->
+      <section class="spacer-section" id="sec-showcase-a" style="height: 240vh"></section>
+      <section class="spacer-section" id="sec-showcase-b" style="height: 210vh"></section>
+      <section class="spacer-section" id="sec-showcase-c" style="height: 220vh"></section>
+      <section class="spacer-section" id="sec-showcase-d" style="height: 230vh"></section>
+
+      <!-- 4. Racing History (Dark Editorial) -->
+      <section class="editorial-section editorial-dark" id="sec-racing">
+        <div class="seam-tab seam-top-left" aria-hidden="true">
+          <span class="tab-g"></span><span class="tab-w"></span><span class="tab-r"></span>
+        </div>
+
+        <div class="editorial-wrap">
+          <div class="section-rule rule-light"></div>
+          <div class="section-kicker">Racing History</div>
+
+          <p class="racing-statement">
+            Like the road car, the Michelotto-built racing version was an unmistakable weapon, unleashing 720 horsepower
+            in IMSA GTO and conquering endurance circuits from Laguna Seca to the 24 Hours of Le Mans.
+          </p>
+
+          <button type="button" class="cta-pill cta-light" id="racing-learn-more">
+            <span>Learn More</span>
+            <span class="cta-circle cta-circle-dark">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="racing-media-frame" id="racing-media-frame">
+            <div class="racing-film-wrapper">
+              <img
+                src="/assets/f40-lm-racing.jpg"
+                alt="1989 Ferrari F40 LM Competizione cornering on track"
+                loading="lazy"
+              />
+              <div class="film-scanlines" aria-hidden="true"></div>
+              <div class="film-telemetry">
+                <span>1989 · F40 LM COMPETIZIONE</span>
+                <span>2,936 CC · IHI TWIN TURBO · 720 HP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Testimonials (White Editorial) -->
+      <section class="editorial-section editorial-light" id="sec-testimonials">
+        <div class="editorial-wrap">
+          <div class="section-rule"></div>
+          <div class="section-kicker">Testimonials</div>
+
+          <div class="testimonial-grid">
+            <div class="testimonial-left">
+              <p class="testimonial-prompt">What people said at the time.</p>
+            </div>
+            <div class="testimonial-right">
+              <div class="quote-glyph" aria-hidden="true">“</div>
+              <blockquote class="testimonial-quote">
+                The F40 isn't about comfort, it's about driving. Raw. Brutal. Unfiltered. Nothing stands between your
+                right foot and 478 twin-turbocharged horses. When both turbos spool past 4,000 rpm, the horizon arrives
+                faster than any road car has a right to deliver.
+              </blockquote>
+              <div class="testimonial-source">1990 Road &amp; Track Review</div>
+
+              <div class="testimonial-badge-row">
+                <div class="magazine-seal" aria-hidden="true">R&amp;T</div>
+                <div class="stars-row" aria-label="5 out of 5 stars">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <div class="magazine-name">Road &amp; Track</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seam-tab seam-bottom-right" aria-hidden="true">
+          <span class="tab-g"></span><span class="tab-w"></span><span class="tab-r"></span>
+        </div>
+      </section>
+
+      <!-- 6. Finale 3D Climax Spacer -->
+      <section class="spacer-section" id="sec-finale" style="height: 250vh"></section>
+
+      <!-- 7. Footer (Black Editorial) -->
+      <footer class="editorial-section editorial-dark footer-section" id="sec-footer">
+        <div class="seam-tab seam-top-left" aria-hidden="true">
+          <span class="tab-g"></span><span class="tab-w"></span><span class="tab-r"></span>
+        </div>
+
+        <div class="editorial-wrap">
+          <div class="section-rule rule-light"></div>
+
+          <div class="footer-grid">
+            <div class="footer-col">
+              <div class="footer-brand">Maranello Tribute Studio</div>
+            </div>
+            <div class="footer-col">
+              <div class="footer-label">Via Abetone Inferiore 4</div>
+              <div class="footer-label">41053 Maranello (MO), Italy</div>
+            </div>
+            <div class="footer-col">
+              <button type="button" class="footer-link" data-scroll-target="#sec-hero-sweep">Home</button>
+              <button type="button" class="footer-link" data-scroll-target="#sec-intro">Introduction</button>
+              <button type="button" class="footer-link" data-scroll-target="#sec-models">Models</button>
+              <button type="button" class="footer-link" data-scroll-target="#sec-racing">Racing History</button>
+            </div>
+            <div class="footer-col">
+              <button type="button" class="footer-link" data-scroll-target="#sec-showcase-a">3D Studio</button>
+              <button type="button" class="footer-link" data-scroll-target="#sec-testimonials">Press Archive</button>
+              <button type="button" class="footer-link" data-scroll-target="#sec-finale">Eternal Legend</button>
+            </div>
+          </div>
+
+          <div class="footer-disclaimer">
+            <p>
+              This is a fan-made 3D tribute site inspired by editorial automotive showcases. Not affiliated with or
+              endorsed by Ferrari S.p.A. Trademarks and historical references belong to their respective owners.
+            </p>
+            <p class="footer-credit">
+              <a href="https://skfb.ly/oRnMV" target="_blank" rel="noopener noreferrer">"Ferrari f40"</a> by
+              Black Snow is licensed under
+              <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer"
+                >Creative Commons Attribution</a
+              >.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
