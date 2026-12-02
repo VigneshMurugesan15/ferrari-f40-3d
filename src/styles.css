@@ -1163,39 +1163,308 @@ body.is-midnight-garage .cta-circle-light svg path {
   opacity: 0.8;
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 900px) {
+/* ================= RESPONSIVE (TABLETS & MOBILE) ================= */
+
+/* Tablets & Small Laptops (<= 1024px) */
+@media (max-width: 1024px) {
   .hero-content {
-    max-width: 86vw;
+    max-width: 68vw;
     top: 14dvh;
   }
 
-  .spec-grid,
+  .display-headline {
+    font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+  }
+
+  .editorial-section {
+    padding: 72px 0 90px;
+  }
+
+  .gallery-grid {
+    gap: 20px;
+  }
+
+  .models-grid,
+  .testimonial-grid {
+    gap: 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .studio-controls {
+    bottom: 56px;
+    left: 16px;
+    right: 16px;
+    gap: 6px;
+  }
+
+  .hero-submark {
+    bottom: 136px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hud-specs {
+    padding-bottom: 132px;
+  }
+}
+
+/* Portrait Tablets & Mobile Phones (<= 767px) */
+@media (max-width: 767px) {
+  .top-hud {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    justify-content: flex-end;
+  }
+
+  .hud-audio-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hud-brand-badge {
+    height: 38px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .hud-f40-word {
+    font-size: 16px;
+  }
+
+  .hud-track-pill {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
+    max-width: 44vw;
+  }
+
+  .hud-track-pill span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Hero & Finale stacked cleanly above centered 3D F40 */
+  #hud-hero,
+  #hud-finale {
+    padding: 0 5vw;
+  }
+
+  .hero-content {
+    top: 10.5dvh;
+    left: 5vw;
+    right: 5vw;
+    max-width: none;
+  }
+
+  .display-headline {
+    font-size: clamp(1.85rem, 8.6vw, 2.75rem);
+    line-height: 0.96;
+  }
+
+  .cta-pill {
+    margin-top: 16px;
+    height: 44px;
+    padding: 5px 6px 5px 18px;
+    font-size: 14px;
+    gap: 12px;
+  }
+
+  .cta-circle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-submark {
+    left: 5vw;
+    bottom: 118px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ferrari-roundel svg {
+    width: 32px;
+    height: 38px;
+  }
+
+  .hero-caption {
+    font-size: 11px;
+  }
+
+  /* Compact 3-column horizontal stat bar on mobile so it never covers the car */
+  .hud-specs {
+    padding: 0 4.5vw 118px;
+  }
+
+  .spec-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .spec-item {
+    padding-left: 8px;
+  }
+
+  .spec-value {
+    font-size: clamp(1.3rem, 5.6vw, 2rem);
+  }
+
+  .spec-label {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  /* Power-to-weight callout positioned in upper zone */
+  .hud-ratio {
+    padding: 11dvh 5vw;
+  }
+
+  .ratio-block {
+    max-width: 84vw;
+  }
+
+  .ratio-value {
+    font-size: clamp(2.2rem, 9vw, 3.1rem);
+  }
+
+  .ratio-copy {
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+
+  /* Compact horizontal-wrapping studio toolbar */
+  .studio-controls {
+    left: 12px;
+    right: 12px;
+    bottom: 46px;
+    gap: 5px;
+  }
+
+  .studio-pill {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .rev-pill {
+    min-width: 96px;
+  }
+
+  .paint-swatches {
+    height: 28px;
+    padding: 0 7px;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bottom-watermark {
+    right: 12px;
+    bottom: 10px;
+    padding: 5px 10px 5px 8px;
+    font-size: 11px;
+  }
+
+  /* Hotspot card becomes a sleek bottom-sheet drawer above toolbar */
+  .hotspot-card {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 122px;
+    width: auto;
+    padding: 14px 16px;
+  }
+
+  .hotspot-title {
+    font-size: 18px;
+  }
+
+  .hotspot-desc {
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  /* Editorial Sections */
+  .editorial-section {
+    padding: 56px 0 72px;
+  }
+
+  .seam-tab {
+    width: 150px;
+    height: 9px;
+  }
+
+  .seam-top-left {
+    top: -9px;
+  }
+
+  .seam-bottom-right {
+    bottom: -9px;
+  }
+
+  .intro-statement,
+  .racing-statement {
+    margin-top: 44px;
+    font-size: clamp(1.55rem, 6.2vw, 2.2rem);
+  }
+
   .gallery-grid,
   .models-grid,
   .testimonial-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  .studio-controls {
-    bottom: 62px;
-    left: 16px;
-    right: 16px;
+  .gallery-grid {
+    margin-top: 38px;
   }
 
-  .hud-specs {
-    padding-bottom: 122px;
+  .models-grid {
+    margin-top: 64px;
+  }
+
+  .testimonial-grid {
+    margin-top: 44px;
+  }
+
+  .racing-media-frame {
+    margin-top: 44px;
+  }
+
+  .film-telemetry {
+    font-size: 9px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-disclaimer {
+    margin-top: 44px;
   }
 }
 
+/* Small Phones (<= 480px) */
 @media (max-width: 480px) {
   .loader-ring {
     width: 100px;
     height: 100px;
   }
-  .top-hud {
-    top: 12px;
-    right: 12px;
+
+  .hero-submark {
+    display: none;
+  }
+
+  .hud-specs {
+    padding-bottom: 126px;
   }
 }

@@ -149,7 +149,10 @@ export interface SampledSceneState {
   tricoloreOpacity: number;
 }
 
-export function sampleChoreography(progress: number): SampledSceneState {
+export function sampleChoreography(
+  progress: number,
+  aspect = 16 / 9
+): SampledSceneState {
   const p = THREE.MathUtils.clamp(progress, 0, 1);
 
   let i = 0;
@@ -165,6 +168,33 @@ export function sampleChoreography(progress: number): SampledSceneState {
 
   const pos = new THREE.Vector3().lerpVectors(a.pos, b.pos, alpha);
   const target = new THREE.Vector3().lerpVectors(a.target, b.target, alpha);
+  let fov = THREE.MathUtils.lerp(a.fov, b.fov, alpha);
+
+  // Dynamically adapt camera framing, distance, and FOV for tablets & portrait mobile screens
+  if (aspect < 1.38) {
+    const narrow = THREE.MathUtils.clamp((1.38 - aspect) / 0.92, 0, 1);
+    const viewDir = new THREE.Vector3().subVectors(pos, target);
+
+    // Center horizontally on narrow portrait screens so the car isn't pushed off the right edge
+    target.x *= 1 - narrow * 0.96;
+    if (Math.abs(viewDir.z) > Math.abs(viewDir.x)) {
+      // Front/rear views (Hero, Finale): pull lateral camera offset toward center
+      viewDir.x *= 1 - narrow * 0.75;
+    }
+
+    // True horizontal-frustum compensation (Three.js PerspectiveCamera fov is vertical)
+    fov += narrow * 10.5;
+    const fovScale =
+      Math.tan(THREE.MathUtils.degToRad(33 * 0.5)) /
+      Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    const horizComp = Math.max(1.0, (1.38 / Math.max(0.44, aspect)) * fovScale * 1.12);
+
+    viewDir.multiplyScalar(horizComp);
+    pos.copy(target).add(viewDir);
+
+    // Raise target slightly on mobile so car sits comfortably above bottom spec bar & studio controls
+    target.y -= narrow * 0.06;
+  }
 
   _colorA.set(a.paintHex);
   _colorB.set(b.paintHex);
@@ -173,7 +203,7 @@ export function sampleChoreography(progress: number): SampledSceneState {
   return {
     pos,
     target,
-    fov: THREE.MathUtils.lerp(a.fov, b.fov, alpha),
+    fov,
     steer: THREE.MathUtils.lerp(a.steer, b.steer, alpha),
     paintHex: '#' + _colorOut.getHexString(),
     paintMetal: THREE.MathUtils.lerp(a.paintMetal, b.paintMetal, alpha),

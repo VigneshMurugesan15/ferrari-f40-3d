@@ -228,10 +228,12 @@ async function initApp(): Promise<void> {
     freeOrbitMode = enable;
     orbit.enabled = enable;
     canvas.classList.toggle('is-interactive', enable);
+    canvas.style.touchAction = enable ? 'none' : 'pan-y';
     btnOrbit.classList.toggle('is-active', enable);
     orbitLabel.textContent = enable ? 'Exit 360°' : '360° Inspect';
 
     if (enable) {
+      orbit.maxDistance = window.innerWidth < 768 ? 11.5 : 8.5;
       orbit.target.set(0, 0.48, 0);
       orbit.update();
     } else {
@@ -367,16 +369,22 @@ async function initApp(): Promise<void> {
     });
   });
 
-  // Resize handler
-  window.addEventListener('resize', () => {
+  // Resize & orientationchange handler
+  const handleResize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio, 2);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h);
     composer.setSize(w, h);
+    renderTarget.setSize(w * dpr, h * dpr);
     bloomPass.resolution.set(w, h);
-  });
+    orbit.maxDistance = w < 768 ? 11.5 : 8.5;
+  };
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', handleResize);
 
   function isSectionInViewport(el: HTMLElement, margin = 0): boolean {
     const r = el.getBoundingClientRect();
@@ -496,7 +504,7 @@ async function initApp(): Promise<void> {
     engineAnim = THREE.MathUtils.lerp(engineAnim, engineOpen ? 1 : 0, 1 - Math.exp(-7 * dt));
     f40.setEngineCoverOpen(engineAnim);
 
-    const state = sampleChoreography(progress);
+    const state = sampleChoreography(progress, window.innerWidth / Math.max(1, window.innerHeight));
 
     if (!freeOrbitMode) {
       if (!initializedPos) {
